@@ -2,7 +2,7 @@
 
 用來公開分享各種分析報告的靜態網站。每份報告都是一個獨立的 HTML 檔，資料與圖表都包在檔案裡，不需要後端，瀏覽器打開就能看。
 
-主題不限，目前收錄的是 Path of Exile 的市場分析。
+主題不限，目前收錄的是 Path of Exile 系列的市場分析與改版解讀。
 
 ## 線上瀏覽
 
@@ -21,6 +21,7 @@ reports/        每份報告一個 HTML 檔
 
 | 報告 | 說明 | 資料期間 |
 |---|---|---|
+| [Path of Exile 2 正式版 1.0.0 更新說明中文詳解](reports/poe2_1_0_patch_notes_report.html) | Path of Exile 2 正式版，官方 patch notes 逐行全譯（含 6 張昇華天賦樹截圖的逐框轉錄），專有名詞中英對照，並對既有內容的調整附「差異影響」、對新內容附「潛能探索」 | 2026-12-08（原文發布日） |
 | [神廟時薪監看報告](reports/poe_temple_watch_report.html) | Path of Exile 3.30 Covens 聯盟，比較六種 Temple of Atzoatl 賺錢做法的時薪，附 Atziri 掉落率列表與價格走勢 | 2026-11-26 至 2026-11-29 |
 
 ## 新增報告
