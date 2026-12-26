@@ -15,13 +15,14 @@
 ```
 index.html      報告總目錄（首頁）
 reports/        每份報告一個 HTML 檔
+tools/          維護報告用的小工具
 ```
 
 ## 目前的報告
 
 | 報告 | 說明 | 資料期間 |
 |---|---|---|
-| [POE2 碑牌後綴價格掃描](reports/poe2_tablet_suffix_price_report.html) | Path of Exile 2 1.0 Conquerors of Wraeclast 聯盟，8 種碑牌的全部 134 條後綴逐條查交易站最便宜的掛單，找出真正讓碑牌變值錢的後綴，附社群實測的洗出機率 | 2026-12-22，另附 12-23 重新掃描的價格變動 |
+| [POE2 碑牌後綴價格掃描](reports/poe2_tablet_suffix_price_report.html) | Path of Exile 2 1.0 Conquerors of Wraeclast 聯盟，8 種碑牌的全部 134 條後綴逐條查交易站最便宜的掛單，找出真正讓碑牌變值錢的後綴，附社群實測的洗出機率，以及倍數曾達 2 倍以上的後綴的價格走勢圖 | 2026-12-22，另附 12-23、12-26 重新掃描的價格變動；走勢圖更新至 2026-12-26 |
 | [Path of Exile 2 正式版 1.0.0 更新說明中文詳解](reports/poe2_1_0_patch_notes_report.html) | Path of Exile 2 正式版，官方 patch notes 逐行全譯（含 11 張昇華天賦樹截圖的逐框轉錄），專有名詞採官方繁中譯名並附英文對照，並對既有內容的調整附「差異影響」、對新內容附「潛能探索」 | 2026-12-08（原文發布日），已納入官方至 12-11 的後續更新 |
 | [神廟時薪監看報告](reports/poe_temple_watch_report.html) | Path of Exile 3.30 Covens 聯盟，比較六種 Temple of Atzoatl 賺錢做法的時薪，附 Atziri 掉落率列表與價格走勢 | 2026-11-26 至 2026-11-29 |
 
@@ -31,6 +32,23 @@ reports/        每份報告一個 HTML 檔
 2. 在 `index.html` 的清單最上面複製一個 `<li>` 區塊，改掉連結、標題、說明與日期。
 3. 在上面的「目前的報告」表格加一列。
 4. 發布前確認檔案裡沒有帳號、金鑰、私人網址等不該公開的內容。
+
+## 替報告加一筆新資料
+
+有些報告會持續累積資料。這種報告把每一次的資料存在頁面裡的一個 JSON 區塊（`<script type="application/json" id="…">`，裡面有一個 `snapshots` 清單），圖表由頁面自己從這個區塊畫出來，所以加資料只需要更新這個區塊：
+
+```
+python tools/add_snapshot.py reports/<報告>.html <一筆資料>.json
+```
+
+- 一筆資料是一個 JSON 物件，一定要有 `time`（`YYYY-MM-DDTHH:MM`）；其餘欄位由各報告自己定義，列在下表。
+- `time` 和已有的某一筆相同時會覆蓋那一筆，否則依時間順序加入。頁面的其他部分不會動。
+- 這支工具不管資料從哪裡來、裡面是什麼；只要準備得出符合欄位的 JSON 就能加。
+- 加完後用瀏覽器開報告確認圖表正常，再更新 `index.html` 與「目前的報告」表格裡的資料日期。
+
+| 報告 | 區塊 id | 一筆資料的欄位 |
+|---|---|---|
+| POE2 碑牌後綴價格掃描 | `tablet-history` | `time`；`div`（1 顆神聖石值幾顆崇高石）；`white`（`{碑牌代號: 白底價格}`）；`floor`（`{碑牌代號: {後綴原文: 價格底線}}`）。價格單位都是崇高石。碑牌代號與中文名的對照在區塊的 `bases` 裡，新的碑牌種類要先加進 `bases` 才會畫出來 |
 
 ## 注意事項
 
